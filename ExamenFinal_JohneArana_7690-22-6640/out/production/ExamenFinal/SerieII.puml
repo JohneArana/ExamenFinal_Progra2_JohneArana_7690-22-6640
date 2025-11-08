@@ -1,0 +1,36 @@
+@startuml
+interface NotificadorEmail {
+    +enviarEmail(mensaje: String)
+}
+
+interface NotificadorSMS {
+    +enviarSMS(mensaje: String)
+}
+
+interface NotificadorPush {
+    +enviarPush(mensaje: String)
+}
+
+class EmailNotificador implements NotificadorEmail {
+    +enviarEmail(mensaje: String)
+}
+
+class SMSNotificador implements NotificadorSMS {
+    +enviarSMS(mensaje: String)
+}
+
+class PushNotificador implements NotificadorPush {
+    +enviarPush(mensaje: String)
+}
+
+class ServicioUsuario {
+    -notificador: NotificadorEmail
+    +ServicioUsuario(notificador: NotificadorEmail)
+    +notificar(mensaje: String)
+}
+
+ServicioUsuario --> NotificadorEmail : usa
+EmailNotificador --> NotificadorEmail
+SMSNotificador --> NotificadorSMS
+PushNotificador --> NotificadorPush
+@enduml
